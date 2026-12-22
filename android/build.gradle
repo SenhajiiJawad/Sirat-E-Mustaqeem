@@ -6,9 +6,23 @@ allprojects {
 }
 
 rootProject.buildDir = "../build"
+
 subprojects {
     project.buildDir = "${rootProject.buildDir}/${project.name}"
 }
+
+// Fix namespace for old flutter_native_timezone plugin
+subprojects {
+    afterEvaluate { project ->
+        if (project.name == "flutter_native_timezone" &&
+            project.hasProperty("android")) {
+            project.android {
+                namespace "com.whelksoft.flutter_native_timezone"
+            }
+        }
+    }
+}
+
 subprojects {
     project.evaluationDependsOn(":app")
 }
