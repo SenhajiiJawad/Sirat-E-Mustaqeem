@@ -1,3 +1,4 @@
+```yaml
 name: Build APK
 
 on:
@@ -10,17 +11,28 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
           java-version: 17
+
       - uses: subosito/flutter-action@v2
         with:
-          flutter-version: '3.32.8'
+          flutter-version: '3.50.4'
           channel: stable
+          cache: true
+
+      - run: flutter --version
+
+      - run: flutter clean
+
       - run: flutter pub get
+
       - run: flutter build apk --release --android-skip-build-dependency-validation
+
       - uses: actions/upload-artifact@v4
         with:
           name: sirat-apk
           path: build/app/outputs/flutter-apk/app-release.apk
+```
